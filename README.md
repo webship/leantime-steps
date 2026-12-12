@@ -250,6 +250,10 @@ that cannot fail proves nothing.
 The logo is Leantime's own wordmark, from its repository (`public/assets/images/logo_blue.svg` at v3.17.0), which is
 licensed AGPL-3.0 as a whole; the name and the mark are Leantime's. It names the platform the pack tests.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT (see `LICENSE`). Leantime itself is AGPL-3.0: the pack drives a running site and carries none of its code. Its
