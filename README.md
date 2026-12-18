@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/leantime-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/leantime-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/leantime-steps) · [GitHub](https://github.com/webship/leantime-steps) · [Issues](https://github.com/webship/leantime-steps/issues) · [Releases](https://github.com/webship/leantime-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/leantime-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Leantime, the open-source project management software, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what a project's work goes through:
@@ -126,6 +130,16 @@ npx cucumber-js tests/features/tasks.feature     # one feature
 CUCUMBER_TAGS=@sprints npx cucumber-js           # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/leantime-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-leantime`](https://webship.co/docs/webship-workspace/1.0.x/plugins/leantime) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-leantime#install).
+
 ## Steps
 
 ### Projects
@@ -209,6 +223,20 @@ own step only.
   logins from one address (20, `LEAN_RATELIMIT_AUTH`). A suite reads and logs in more often than a person, so the test
   site allows 1000 and 100, a setting for a test site only. The pack reads the site once a second while it waits,
   reads the managing account's projects once a run, and puts each account's session back after its first login.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Leantime (the build makes them with its own tools).
+
+| User | Role in Leantime | What they can do |
+| --- | --- | --- |
+| `owner` | Company Manager | Projects, members, everything in a project |
+| `member` | Editor | Creates and edits tasks |
+| `commenter` | Commenter | Comments only |
+| `reader` | Read Only | Reads only |
+| `stranger` | Editor, no membership | Refused the project |
+
+Roles as Leantime documents them: https://docs.leantime.io/using-leantime/user-management/
 
 ## Test users
 
